@@ -1,0 +1,52 @@
+/**
+ * @name ProximityCord • Eclipse
+ * @author ProximityDevProject
+ * @version 0.1.0
+ * @description Obsidian panels, silver controls and high contrast focus rings.
+ */
+:root.theme-dark, .theme-dark, .theme-midnight {
+    color-scheme: dark;
+    accent-color: white;
+    --background-base-lowest: #030304;
+    --background-base-lower: #09090b;
+    --background-base-low: #101013;
+    --background-primary: #101013;
+    --background-secondary: #09090b;
+    --background-tertiary: #030304;
+    --background-surface-high: #18181c;
+    --background-surface-higher: #202024;
+    --background-surface-highest: #29292e;
+    --background-mod-subtle: #ffffff0d;
+    --background-mod-normal: #ffffff16;
+    --text-normal: #ededf1;
+    --text-muted: #aaaab4;
+    --header-primary: #fff;
+    --interactive-active: #fff;
+    --control-brand-foreground: #fff;
+    --button-filled-brand-background: #fff;
+    --button-filled-brand-background-hover: #dadade;
+    --button-filled-brand-text: #09090a;
+    --focus-primary: #fff;
+    --scrollbar-thin-thumb: #53535a;
+    --border-subtle: #ffffff14;
+}
+.theme-dark :is(button[class*="colorBrand_"], button[class*="primary__"]) {
+    background: #fafafa;
+    color: #080808;
+    border-radius: 9px;
+}
+.theme-dark :is(button[class*="colorBrand_"], button[class*="primary__"]):hover {
+    background: #d7d7dc;
+}
+.theme-dark [class*="slider_"] :is([class*="barFill_"], [class*="grabber_"]) {
+    background: white;
+}
+.theme-dark :is(button, input, [role="slider"]):focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+.theme-dark .vc-addon-card {
+    border: 1px solid #ffffff1a;
+    border-radius: 14px;
+    background: linear-gradient(125deg,#19191d,#101012);
+}
