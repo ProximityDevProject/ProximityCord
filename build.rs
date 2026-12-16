@@ -9,5 +9,15 @@ fn main() {
             .unwrap()
             .success());
         println!("cargo:rustc-link-arg-bins={obj}");
+        // Put the static runtime before LLVM-MinGW's import library.
+        let out = std::env::var("OUT_DIR").unwrap();
+        let runtime = std::process::Command::new("x86_64-w64-mingw32-gcc")
+            .arg("-print-file-name=libunwind.a")
+            .output()
+            .unwrap();
+        assert!(runtime.status.success());
+        let path = String::from_utf8(runtime.stdout).unwrap();
+        std::fs::copy(path.trim(), format!("{out}/libunwind.a")).unwrap();
+        println!("cargo:rustc-link-search=native={out}");
     }
 }

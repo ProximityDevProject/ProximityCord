@@ -31,8 +31,12 @@ writeFileSync(settings, original(settings).replaceAll('"Vencord"', '"ProximityCo
     .replace("Icon: MainSettingsIcon", 'Icon: () => <img width={20} height={20} alt="" style={{ borderRadius: 5 }} src="data:image/png;base64,' + icon + '" />'));
 const plugins = [
     ["Eclipse", "Black panels and silver controls for dark mode.", css],
-    ["ReadingColumn", "Limit long messages to a comfortable reading width.", '[id^="message-content-"] { max-inline-size: 72ch; line-height: 1.65; }'],
-    ["QuietMotion", "Reduce transitions and animated effects in chat.", '[data-list-id="chat-messages"] * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }']
+    ...[
+        ["ReadingColumn", "Limit long messages to a comfortable reading width."],
+        ["QuietMotion", "Reduce transitions and animated effects in chat."],
+        ["CodeWrap", "Wrap long code lines in chat."],
+        ["FocusLinks", "Underline links in chat for easier scanning."]
+    ].map(([name, description]) => [name, description, readFileSync("../../styles/" + name + ".css", "utf8")])
 ];
 for (const [name, description, style] of plugins) {
     const dir = "src/userplugins/" + name;

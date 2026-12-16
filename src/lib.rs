@@ -95,3 +95,6 @@ fn multiline() {
     assert_eq!(info["name"], "Луна");
     assert_eq!(info["description"], "Dark @night");
 }
+
+#[cfg(not(target_arch = "wasm32"))]
+pub mod studio;

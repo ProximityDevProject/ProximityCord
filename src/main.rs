@@ -1,21 +1,18 @@
-use std::{
-    env, fs,
-    io::{self, Write},
-    path::Path,
-};
+use proximitycord::studio;
+use std::{env, io, path::Path};
 fn main() -> io::Result<()> {
     let args: Vec<_> = env::args_os().skip(1).collect();
     match args.as_slice() {
         [cmd,dir] if cmd=="export" => {
-            let path=Path::new(dir).join("ProximityCord.theme.css");
-            fs::File::create_new(&path)?.write_all(include_bytes!("../ProximityCord.theme.css"))?;
-            println!("{}",path.display());
+            studio::export(Path::new(dir),studio::BASE)?;
+            println!("{}",Path::new(dir).join("ProximityCord.theme.css").display());
         }
-        [file] => {
-            let name=Path::new(file).file_name().and_then(|n|n.to_str()).filter(|n|n.to_lowercase().ends_with(".css")).ok_or_else(||io::Error::other("Expected a CSS file"))?;
-            println!("{}",proximitycord::metadata(&fs::read_to_string(file)?,name));
+        [cmd,dir] if cmd=="verify" => {
+            studio::verify(Path::new(dir))?;
+            println!("Phoenix Stable 2.0.101652 | Discord.exe SHA-256 OK");
         }
-        [] => println!("ProximityCord Theme Tool\n  proximitycord export <themes-directory>\n  proximitycord <file.theme.css>"),
+        [file] => println!("{}",studio::inspect(Path::new(file))?),
+        [] => println!("ProximityCord\n  proximitycord verify <phoenix-directory>\n  proximitycord export <themes-directory>\n  proximitycord <file.theme.css>"),
         _ => return Err(io::Error::other("Invalid arguments"))
     }
     Ok(())
